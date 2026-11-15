@@ -1,0 +1,55 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Hydroponic Plant Health Monitoring</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Hydroponic Plant Health Monitoring</h1>
+        <p>AI-Based Plant Health and Anomaly Detection System</p>
+
+        <div class="card">
+            <h2>Enter Plant Environment Readings</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label>pH Level</label>
+                <input type="number" name="pH" step="any"
+                       placeholder="Enter pH" required>
+
+                <label>TDS Level</label>
+                <input type="number" name="TDS" step="any"
+                       placeholder="Enter TDS" required>
+
+                <label>Water Level</label>
+                <input type="number" name="water_level" step="any"
+                       placeholder="Enter water level" required>
+
+                <label>Air Temperature (°C)</label>
+                <input type="number" name="DHT_temp" step="any"
+                       placeholder="Enter air temperature" required>
+
+                <label>Humidity (%)</label>
+                <input type="number" name="DHT_humidity" step="any"
+                       placeholder="Enter humidity" required>
+
+                <label>Water Temperature (°C)</label>
+                <input type="number" name="water_temp" step="any"
+                       placeholder="Enter water temperature" required>
+
+                <button type="submit">Check Plant Health</button>
+            </form>
+
+            {% if result %}
+                <h3>{{ result }}</h3>
+            {% endif %}
+
+        </div>
+    </div>
+
+</body>
+</html>
