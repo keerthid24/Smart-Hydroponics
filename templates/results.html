@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction Results | HydroAI</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <header class="topbar">
+        <div class="logo">🌱 HydroAI</div>
+        <div class="top-label">PLANT HEALTH ANALYSIS</div>
+    </header>
+
+    <section class="welcome">
+        <div>
+            <p class="eyebrow">MACHINE LEARNING ANALYSIS</p>
+            <h1>Prediction Results</h1>
+            <p>Your hydroponic environment has been analysed using four ML algorithms.</p>
+        </div>
+        <div class="plant-icon">🌿</div>
+    </section>
+
+    <section class="section">
+
+        <h2>🤖 Machine Learning Predictions</h2>
+        <p class="subtitle">Results from all four anomaly detection algorithms.</p>
+
+        <div class="result-grid">
+
+            {% for algorithm, prediction in results.items %}
+
+            <div class="result-card">
+
+                <h3>{{ algorithm }}</h3>
+
+                {% if prediction == "Normal" %}
+                    <div class="status normal">● Normal</div>
+                {% else %}
+                    <div class="status anomaly">● Anomaly Detected</div>
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <br>
+
+        <a href="{% url 'home' %}">
+            <button class="analyze-btn">← Back to Home</button>
+        </a>
+
+        <a href="{% url 'graphs' %}">
+            <button class="reset-btn">View Graphs →</button>
+        </a>
+
+    </section>
+
+    <footer>
+        <p>HydroAI | AI-Based Hydroponic Plant Health Monitoring System</p>
+        <p>Powered by Python, Django and Machine Learning</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

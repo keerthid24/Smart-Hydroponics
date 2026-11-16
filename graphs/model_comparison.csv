@@ -1,0 +1,5 @@
+Algorithm,Normal,Anomalies,Detection Rate (%),Time (seconds)
+Isolation Forest,188,12,6.0,0.1923
+Local Outlier Factor,185,15,7.5,0.0141
+One-Class SVM,191,9,4.5,0.0062
+Elliptic Envelope,194,6,3.0,0.6077

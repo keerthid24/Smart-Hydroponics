@@ -1,55 +1,134 @@
  <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Hydroponic Plant Health Monitoring</title>
-    <link rel="stylesheet" href="/static/css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HydroAI - Home</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
+
 <body>
 
-    <div class="container">
+<div class="dashboard">
 
-        <h1>Hydroponic Plant Health Monitoring</h1>
-        <p>AI-Based Plant Health and Anomaly Detection System</p>
+    <!-- Navigation -->
+    <header class="topbar">
+        <div class="logo">🌱 HydroAI</div>
+        <div class="top-label">SMART FARMING MONITORING SYSTEM</div>
+    </header>
 
-        <div class="card">
-            <h2>Enter Plant Environment Readings</h2>
+    <!-- Welcome section -->
+    <section class="welcome">
+        <div>
+            <p class="eyebrow">AI-POWERED AGRICULTURE</p>
 
-            <form method="POST">
-                {% csrf_token %}
+            <h1>Hydroponic Plant Health<br>Monitoring System</h1>
 
-                <label>pH Level</label>
-                <input type="number" name="pH" step="any"
-                       placeholder="Enter pH" required>
-
-                <label>TDS Level</label>
-                <input type="number" name="TDS" step="any"
-                       placeholder="Enter TDS" required>
-
-                <label>Water Level</label>
-                <input type="number" name="water_level" step="any"
-                       placeholder="Enter water level" required>
-
-                <label>Air Temperature (°C)</label>
-                <input type="number" name="DHT_temp" step="any"
-                       placeholder="Enter air temperature" required>
-
-                <label>Humidity (%)</label>
-                <input type="number" name="DHT_humidity" step="any"
-                       placeholder="Enter humidity" required>
-
-                <label>Water Temperature (°C)</label>
-                <input type="number" name="water_temp" step="any"
-                       placeholder="Enter water temperature" required>
-
-                <button type="submit">Check Plant Health</button>
-            </form>
-
-            {% if result %}
-                <h3>{{ result }}</h3>
-            {% endif %}
-
+            <p>
+                Monitor plant environment conditions and detect unusual
+                readings using Machine Learning.
+            </p>
         </div>
-    </div>
+
+        <div class="plant-icon">🌿</div>
+    </section>
+
+    <!-- Sensor input form -->
+    <section class="section input-section">
+
+        <h2>🌡️ Enter Sensor Readings</h2>
+
+        <p class="subtitle">
+            Enter your latest hydroponic environment readings below.
+        </p>
+
+        {% if error %}
+            <p class="error-message">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" id="sensorForm">
+
+            {% csrf_token %}
+
+            <div class="sensor-grid">
+
+                <div class="sensor-card">
+                    <label>🌱 pH Level</label>
+
+                    <input
+                        type="number"
+                        name="pH"
+                        step="any"
+                        min="0"
+                        max="14"
+                        placeholder="Example: 6.5"
+                        required>
+                </div>
+
+                <div class="sensor-card">
+                    <label>💧 EC Level</label>
+
+                    <input
+                        type="number"
+                        name="EC"
+                        step="any"
+                        min="0"
+                        placeholder="Example: 1.8"
+                        required>
+                </div>
+
+                <div class="sensor-card">
+                    <label>🌤️ Temperature (°C)</label>
+
+                    <input
+                        type="number"
+                        name="Temperature"
+                        step="any"
+                        placeholder="Example: 25"
+                        required>
+                </div>
+
+                <div class="sensor-card">
+                    <label>🌿 Humidity (%)</label>
+
+                    <input
+                        type="number"
+                        name="Humidity"
+                        step="any"
+                        min="0"
+                        max="100"
+                        placeholder="Example: 60"
+                        required>
+                </div>
+
+            </div>
+
+            <div class="button-group">
+
+                <button type="submit" class="analyze-btn">
+                    Analyze Plant Environment →
+                </button>
+
+                <button type="reset" class="reset-btn">
+                    Clear Readings
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <footer>
+        <p>HydroAI | AI-Based Hydroponic Plant Health Monitoring System</p>
+        <p>Powered by Python, Django and Machine Learning</p>
+    </footer>
+
+</div>
 
 </body>
 </html>

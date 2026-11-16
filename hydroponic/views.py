@@ -1,29 +1,51 @@
-from django.shortcuts import render
-from .ml_model import detect_anomalies
+from django.shortcuts import render, redirect
+from .ml_model import detect_all_algorithms
 
 
 def home(request):
-    result = None
-
     if request.method == "POST":
         try:
             sensor_data = {
-                'pH': float(request.POST.get('pH', '')),
-                'TDS': float(request.POST.get('TDS', '')),
-                'water_level': float(request.POST.get('water_level', '')),
-                'DHT_temp': float(request.POST.get('DHT_temp', '')),
-                'DHT_humidity': float(request.POST.get('DHT_humidity', '')),
-                'water_temp': float(request.POST.get('water_temp', ''))
+                'pH': float(request.POST.get('pH')),
+                'EC': float(request.POST.get('EC')),
+                'Temperature': float(request.POST.get('Temperature')),
+                'Humidity': float(request.POST.get('Humidity'))
             }
 
-            prediction = detect_anomalies([sensor_data])[0]
+            results = detect_all_algorithms(sensor_data)
 
-            if prediction == 1:
-                result = "Normal Condition"
-            else:
-                result = "Anomaly Detected"
+            request.session['sensor_data'] = sensor_data
+            request.session['results'] = results
+
+            return redirect('results')
 
         except (ValueError, TypeError):
-            result = "Please enter valid sensor readings."
+            return render(request, 'index.html', {
+                'error': 'Please enter valid sensor readings.'
+            })
 
-    return render(request, 'index.html', {'result': result})
+    return render(request, 'index.html')
+
+
+def results(request):
+    results = request.session.get('results')
+
+    if not results:
+        return redirect('home')
+
+    return render(request, 'results.html', {
+        'results': results
+    })
+
+
+def graphs(request):
+    sensor_data = request.session.get('sensor_data')
+    results = request.session.get('results')
+
+    if not sensor_data:
+        return redirect('home')
+
+    return render(request, 'graphs.html', {
+        'sensor_data': sensor_data,
+        'results': results
+    })
